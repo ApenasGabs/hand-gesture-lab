@@ -5,6 +5,12 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## 1.0.0 (2026-11-28)
+
+### ✨ Features
+
+* **gestures:** implementa laboratorio de controle por gestos via webcam 1.3 MP ([#2](https://github.com/ApenasGabs/hand-gesture-lab/issues/2)) ([8b6db23](https://github.com/ApenasGabs/hand-gesture-lab/commit/8b6db23e02adb48f73a9aef9419219811ecaffea)), closes [#1](https://github.com/ApenasGabs/hand-gesture-lab/issues/1) [#1](https://github.com/ApenasGabs/hand-gesture-lab/issues/1)
+
 ## [0.2.0](https://github.com/ApenasGabs/ApenasTemplate/compare/v0.1.1...v0.2.0) (2026-01-25)
 
 ### ✨ Features

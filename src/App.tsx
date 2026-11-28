@@ -1,190 +1,224 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import { Alert } from "./components/Alert/Alert";
+import { Hand, Layers } from "lucide-react";
+import { useCallback, useReducer, useState } from "react";
+import type { ReactElement } from "react";
+import { Badge } from "./components/Badge/Badge";
 import { Button } from "./components/Button/Button";
+import { CameraGesturePanel } from "./components/CameraGesturePanel/CameraGesturePanel";
 import { ComponentsDemo } from "./components/ComponentsDemo";
-import { CounterCard } from "./components/CounterCard/CounterCard";
-import { FeatureCard } from "./components/FeatureCard/FeatureCard";
 import { Footer } from "./components/Footer/Footer";
-import { Logo } from "./components/Logo/Logo";
+import { GesturePlayground } from "./components/GesturePlayground/GesturePlayground";
 import { Navbar } from "./components/Navbar/Navbar";
 import ThemeSelector from "./components/ThemeSelector/ThemeSelector";
-import { ToolItem } from "./components/ToolItem/ToolItem";
-import viteLogo from "/vite.svg";
+import { DEFAULT_GESTURE_CONFIG } from "./features/gestures/gestureEngine";
+import {
+  createInitialPlaygroundState,
+  playgroundReducer,
+} from "./features/gestures/playgroundState";
+import type {
+  CommandLogEntry,
+  CommandSource,
+  GestureEngineConfig,
+  NavigationCommand,
+} from "./features/gestures/types";
+import { useHandGestureController } from "./features/gestures/useHandGestureController";
+import type { TriggeredGesturePayload } from "./features/gestures/useHandGestureController";
 
-const VERSIONS = {
-  vite: "7.2.4",
-  react: "19.2.0",
-  typescript: "5.9.3",
-  tailwind: "4.1.18",
-  daisyui: "5.5.14",
-  vitest: "4.0.18",
-  playwright: "1.58.0",
+const MAX_LOG_ENTRIES = 10;
+
+const formatCurrentTime = (): string => {
+  const now = new Date();
+  return now.toLocaleTimeString("pt-BR", {
+    hour12: false,
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  });
 };
 
-const App = () => {
-  const [count, setCount] = useState(0);
-  const [showExamples, setShowExamples] = useState(false);
-
-  const handleIncrement = (): void => {
-    setCount((prevCount) => prevCount + 1);
-  };
-
-  const renderHome = (): React.JSX.Element => (
-    <div className="hero flex-1 justify-center">
-      <div className="hero-content text-center">
-        <div className="max-w-4xl">
-          <div className="flex justify-center gap-8 mb-8">
-            <Logo
-              src={viteLogo}
-              alt="Vite logo"
-              href="https://vite.dev"
-              testId="vite-logo"
-            />
-            <Logo
-              src={reactLogo}
-              alt="React logo"
-              href="https://react.dev"
-              testId="react-logo"
-              animated
-            />
-          </div>
-
-          <h1 className="text-5xl font-bold mb-4" data-testid="main-title">
-            Vite + React + TypeScript
-          </h1>
-          <p className="text-xl mb-8" data-testid="main-description">
-            Template com Tailwind CSS e daisyUI configurados
-          </p>
-
-          <a
-            href="https://github.com/ApenasGabs/ApenasTemplate"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-block mb-8"
-          >
-            <div className="badge badge-primary badge-lg gap-2 px-4 py-3 text-base font-semibold cursor-pointer hover:badge-accent transition-all">
-              <span className="text-xl">🐙</span>
-              GitHub: ApenasGabs/ApenasTemplate
-            </div>
-          </a>
-
-          <CounterCard count={count} onIncrement={handleIncrement} />
-
-          <div
-            className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8"
-            data-testid="feature-cards"
-          >
-            <FeatureCard
-              title="Vite"
-              description="Build rápido e HMR instantâneo"
-              version={VERSIONS.vite}
-              href="https://vite.dev"
-              variant="primary"
-              testId="vite-card"
-            />
-            <FeatureCard
-              title="Tailwind CSS"
-              description="Utility-first CSS framework"
-              version={VERSIONS.tailwind}
-              href="https://tailwindcss.com"
-              variant="secondary"
-              testId="tailwind-card"
-            />
-            <FeatureCard
-              title="daisyUI"
-              description="Componentes prontos para uso"
-              version={VERSIONS.daisyui}
-              href="https://daisyui.com"
-              variant="accent"
-              testId="daisyui-card"
-            />
-          </div>
-
-          <div className="card bg-base-100 shadow-xl border border-base-300 mb-8 text-left">
-            <div className="card-body">
-              <h2 className="card-title">Galeria de Componentes</h2>
-              <p className="text-base-content/70">
-                Veja exemplos práticos de todos os componentes base já prontos
-                com daisyUI.
-              </p>
-              <div className="card-actions justify-end">
-                <Button variant="primary" onClick={() => setShowExamples(true)}>
-                  Ver exemplos
-                </Button>
-              </div>
-            </div>
-          </div>
-
-          <Alert testId="info-alert">
-            Edite{" "}
-            <code className="font-mono bg-base-200 px-2 py-1 rounded">
-              src/App.tsx
-            </code>{" "}
-            e salve para testar o HMR
-          </Alert>
-
-          <div className="mt-12 text-left" data-testid="tools-section">
-            <h2 className="text-2xl font-bold mb-6 text-center">
-              Ferramentas Incluídas
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <ToolItem icon="⚡" name="React" version={VERSIONS.react} />
-              <ToolItem
-                icon="📘"
-                name="TypeScript"
-                version={VERSIONS.typescript}
-              />
-              <ToolItem icon="🧪" name="Vitest" version={VERSIONS.vitest} />
-              <ToolItem
-                icon="🎭"
-                name="Playwright"
-                version={VERSIONS.playwright}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+/**
+ * Aplicacao principal do Hand Gesture Lab baseada no ApenasTemplate
+ *
+ * @returns Layout completo com sensor MediaPipe, playground interativo e galeria de componentes
+ */
+const App = (): ReactElement => {
+  const [showDesignSystem, setShowDesignSystem] = useState<boolean>(false);
+  const [gestureConfig, setGestureConfig] = useState<GestureEngineConfig>(
+    DEFAULT_GESTURE_CONFIG,
+  );
+  const [playgroundState, dispatchPlayground] = useReducer(
+    playgroundReducer,
+    undefined,
+    createInitialPlaygroundState,
+  );
+  const [commandLogs, setCommandLogs] = useState<readonly CommandLogEntry[]>(
+    [],
   );
 
-  const renderExamples = (): React.JSX.Element => (
-    <div className="flex-1 bg-base-200">
-      <div className="max-w-6xl mx-auto px-4 py-8">
-        <div className="card bg-base-100 shadow-xl border border-base-300 mb-6">
-          <div className="card-body flex flex-col gap-4">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <h2 className="card-title">Galeria de Componentes</h2>
-                <p className="text-sm text-base-content/70">
-                  Exemplos práticos dos componentes base com daisyUI.
-                </p>
-              </div>
-              <Button variant="ghost" onClick={() => setShowExamples(false)}>
-                ← Voltar
-              </Button>
+  const registerCommand = useCallback(
+    (
+      command: NavigationCommand,
+      source: CommandSource,
+      gestureName: string | null,
+      confidence: number | null,
+    ): void => {
+      dispatchPlayground({ type: "COMMAND", command });
+
+      const nextEntry: CommandLogEntry = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        command,
+        source,
+        gestureName,
+        confidence,
+        timestampLabel: formatCurrentTime(),
+      };
+
+      setCommandLogs((prev) => [nextEntry, ...prev].slice(0, MAX_LOG_ENTRIES));
+    },
+    [],
+  );
+
+  const handleCameraCommand = useCallback(
+    (payload: TriggeredGesturePayload): void => {
+      registerCommand(
+        payload.command,
+        "camera",
+        payload.gestureName,
+        payload.confidence,
+      );
+    },
+    [registerCommand],
+  );
+
+  const handleSimulatedCommand = useCallback(
+    (command: NavigationCommand, source: CommandSource): void => {
+      registerCommand(command, source, null, null);
+    },
+    [registerCommand],
+  );
+
+  const controller = useHandGestureController({
+    config: gestureConfig,
+    onCommand: handleCameraCommand,
+  });
+
+  const renderLab = (): ReactElement => (
+    <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <section className="rounded-xl border border-base-300 bg-base-100 p-4 sm:p-6 shadow-md">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="primary" size="sm">
+                <Hand className="w-3.5 h-3.5 mr-1" />
+                Low-Res Vision Ready (1.3 MP / 480p / 240p)
+              </Badge>
+              <Badge variant="secondary" size="sm">
+                100% Local WebAssembly
+              </Badge>
             </div>
+            <h1
+              className="text-2xl sm:text-3xl font-bold tracking-tight"
+              data-testid="main-title"
+            >
+              Controle Hands-Free por Gestos da Mao
+            </h1>
+            <p
+              className="text-sm text-base-content/75 max-w-3xl"
+              data-testid="main-description"
+            >
+              Laboratorio pratico para comandar <strong>Cima</strong>,{" "}
+              <strong>Baixo</strong>, <strong>Enter</strong> e{" "}
+              <strong>Voltar</strong> usando poses estaticas resistentes a
+              motion blur em webcams simples de 1.3 megapixels.
+            </p>
           </div>
         </div>
+      </section>
 
-        <ComponentsDemo />
-
-        <div className="mt-8 flex justify-center">
-          <Button variant="primary" onClick={() => setShowExamples(false)}>
-            Voltar para a home
-          </Button>
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div className="lg:col-span-6">
+          <CameraGesturePanel
+            videoRef={controller.videoRef}
+            canvasRef={controller.canvasRef}
+            isCameraActive={controller.isCameraActive}
+            isLoadingModel={controller.isLoadingModel}
+            errorMessage={controller.errorMessage}
+            devices={controller.devices}
+            selectedDeviceId={controller.selectedDeviceId}
+            presetId={controller.presetId}
+            mirrored={controller.mirrored}
+            showLandmarks={controller.showLandmarks}
+            activeCommand={controller.activeCommand}
+            rawGestureName={controller.rawGestureName}
+            rawConfidence={controller.rawConfidence}
+            dwellProgress={controller.dwellProgress}
+            telemetry={controller.telemetry}
+            config={gestureConfig}
+            onStartCamera={() => {
+              void controller.startCamera();
+            }}
+            onStopCamera={controller.stopCamera}
+            onPresetChange={controller.setPresetId}
+            onDeviceChange={controller.setSelectedDeviceId}
+            onMirroredChange={controller.setMirrored}
+            onShowLandmarksChange={controller.setShowLandmarks}
+            onConfigChange={setGestureConfig}
+          />
         </div>
+
+        <div className="lg:col-span-6">
+          <GesturePlayground
+            state={playgroundState}
+            dispatch={dispatchPlayground}
+            commandLogs={commandLogs}
+            onTriggerCommand={handleSimulatedCommand}
+            onClearLogs={() => setCommandLogs([])}
+          />
+        </div>
+      </section>
+    </main>
+  );
+
+  const renderDesignSystem = (): ReactElement => (
+    <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-8 space-y-6">
+      <div className="rounded-xl border border-base-300 bg-base-100 p-6 shadow-md flex items-center justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-bold">
+            Galeria de Componentes (ApenasTemplate)
+          </h2>
+          <p className="text-sm text-base-content/70">
+            Componentes base reutilizados neste laboratorio com daisyUI v5.
+          </p>
+        </div>
+        <Button
+          variant="ghost"
+          data-testid="back-to-lab-btn"
+          onClick={() => setShowDesignSystem(false)}
+        >
+          Voltar ao Laboratorio
+        </Button>
       </div>
-    </div>
+      <ComponentsDemo />
+    </main>
   );
 
   return (
     <div className="min-h-screen bg-base-200 flex flex-col">
-      <Navbar title="Apenas Template">
+      <Navbar title="Hand Gesture Lab">
+        <Button
+          variant="ghost"
+          size="sm"
+          data-testid="toggle-design-system-btn"
+          onClick={() => setShowDesignSystem((prev) => !prev)}
+        >
+          <Layers className="w-4 h-4" />
+          <span className="hidden sm:inline">
+            {showDesignSystem ? "Laboratorio" : "UI Kit"}
+          </span>
+        </Button>
         <ThemeSelector />
       </Navbar>
 
-      {showExamples ? renderExamples() : renderHome()}
+      {showDesignSystem ? renderDesignSystem() : renderLab()}
 
       <Footer />
     </div>

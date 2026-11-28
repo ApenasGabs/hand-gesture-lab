@@ -89,8 +89,8 @@ test.describe("Responsiveness Tests", () => {
     await expect(navbar).toBeVisible();
 
     // Verificar se o conteúdo principal está visível
-    const hero = page.locator(".hero-content");
-    await expect(hero).toBeVisible();
+    const panel = page.getByTestId("camera-gesture-panel");
+    await expect(panel).toBeVisible();
   });
 
   test("should be responsive on tablet", async ({ page }) => {
@@ -100,8 +100,8 @@ test.describe("Responsiveness Tests", () => {
     await page.goto("/");
 
     // Verificar grid responsivo
-    const grid = page.getByTestId("feature-cards");
-    await expect(grid).toBeVisible();
+    const playground = page.getByTestId("gesture-playground-card");
+    await expect(playground).toBeVisible();
   });
 
   test("should be responsive on desktop", async ({ page }) => {

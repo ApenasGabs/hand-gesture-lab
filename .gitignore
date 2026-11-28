@@ -31,3 +31,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# MediaPipe local WASM copy and agent-standards artifacts
+public/mediapipe/
+review-fixes.patch
+REVIEW_*.md

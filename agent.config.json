@@ -1,0 +1,39 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ApenasGabs/agent-standards/main/schema.json",
+  "preset": "frontend-react",
+  "language": "typescript/javascript",
+  "discovered": {
+    "language": "typescript/javascript",
+    "framework": "react",
+    "buildTool": "vite",
+    "ui": "daisyui",
+    "test": "vitest",
+    "architecture": "feature-modular",
+    "details": {}
+  },
+  "rules": {
+    "functions": "arrow-only",
+    "typescript": {
+      "noExplicitAny": true,
+      "preferInterfaces": true
+    },
+    "ui": {
+      "preferred": "daisyui",
+      "requireDataTestId": true
+    },
+    "security": {
+      "blockInnerHTML": true,
+      "blockHardcodedSecrets": true
+    },
+    "cleanCode": {
+      "blockConsoleLog": true,
+      "blockEmptyCatch": true
+    }
+  },
+  "docsSync": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".github/copilot-instructions.md",
+    ".cursorrules"
+  ]
+}

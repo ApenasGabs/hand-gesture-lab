@@ -1,50 +1,22 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("Counter Component", () => {
+test.describe("Calibration & UI Kit Controls", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
   });
 
-  test("should display counter card", async ({ page }) => {
-    // Verificar se o card do contador está visível
-    const card = page.getByTestId("counter-card");
-    await expect(card).toBeVisible();
+  test("should display calibration sliders and checkboxes", async ({ page }) => {
+    await expect(page.getByTestId("dwell-range-input")).toBeVisible();
+    await expect(page.getByTestId("confidence-range-input")).toBeVisible();
+    await expect(page.getByTestId("repeat-range-input")).toBeVisible();
+    await expect(page.getByTestId("mirror-video-checkbox")).toBeChecked();
   });
 
-  test("should increment counter when button is clicked", async ({ page }) => {
-    // Localizar o botão do contador
-    const counterButton = page.getByTestId("counter-button");
+  test("should switch to UI Kit gallery and return to lab", async ({ page }) => {
+    await page.getByTestId("toggle-design-system-btn").click();
+    await expect(page.getByTestId("back-to-lab-btn")).toBeVisible();
 
-    // Verificar valor inicial (0)
-    await expect(counterButton).toContainText("Contagem: 0");
-
-    // Clicar no botão
-    await counterButton.click();
-
-    // Verificar se incrementou para 1
-    await expect(counterButton).toContainText("Contagem: 1");
-
-    // Clicar novamente
-    await counterButton.click();
-
-    // Verificar se incrementou para 2
-    await expect(counterButton).toContainText("Contagem: 2");
-  });
-
-  test("should display counter hint badge", async ({ page }) => {
-    // Verificar se o badge com dica está visível
-    const badge = page.getByTestId("counter-hint");
-    await expect(badge).toBeVisible();
-    await expect(badge).toContainText("Clique no botão para incrementar");
-  });
-
-  test("should display counter button with primary style", async ({ page }) => {
-    // Verificar se o botão tem as classes corretas
-    const counterButton = page.getByTestId("counter-button");
-
-    // Verificar classes
-    const classes = await counterButton.getAttribute("class");
-    expect(classes).toContain("btn-primary");
-    expect(classes).toContain("btn-lg");
+    await page.getByTestId("back-to-lab-btn").click();
+    await expect(page.getByTestId("camera-gesture-panel")).toBeVisible();
   });
 });
